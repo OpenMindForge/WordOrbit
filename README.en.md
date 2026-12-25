@@ -4,9 +4,13 @@
 
 WordOrbit is a personal English study app for Chinese speakers. Start with your daily MaiMemo list, see how a word changes meaning across sentences, listen to it, and use it in a sentence of your own. The dictionary, curated lessons, favorites and branching story work without a MaiMemo account. The interface is in Chinese.
 
-[Study dashboard](http://127.0.0.1:3210/#today) · [Interactive project history](http://127.0.0.1:3210/#evolution) · Both links require the local server.
+[![WordOrbit product tour · click for the full video](video/WordOrbit-preview.gif)](https://github.com/OpenMindForge/WordOrbit/raw/refs/heads/main/video/WordOrbit.mp4)
 
-![Interactive timeline](docs/images/timeline.png)
+**[Download the full tour (MP4)](https://github.com/OpenMindForge/WordOrbit/raw/refs/heads/main/video/WordOrbit.mp4)** · 2 min 49 sec · 1080p · [Chinese subtitles](video/WordOrbit.zh-CN.srt) · [Cover](video/WordOrbit-cover.jpg)
+
+The silent preview runs for 12 seconds. The full tour uses demo data, Mandarin narration and spoken English examples to walk through a study session from lookup to review.
+
+[Study dashboard](http://127.0.0.1:3210/#today) · [Interactive project history](http://127.0.0.1:3210/#evolution) · Both links require the local server.
 
 ## Installation
 
@@ -57,7 +61,25 @@ Set the same `OLLAMA_HOST` in a second terminal and check `ollama list`. Run `ol
 6. **Review progress.** The 28-day calendar reflects practice in this browser. The seven-day forecast uses Beijing dates and up to 1,000 MaiMemo records. The difficult-word query requests up to 50 items. Partial upstream failures can leave sections unavailable.
 7. **Explore the timeline.** The history tab shares the dashboard navigation and covers ten chapters spanning flashcards, speech, examples, exercises, analytics, word lookup, exploration, translation, coaching and architecture. Choose a chapter in the sidebar or swipe through the mobile chapter list, start automatic playback or filter with `AI 例句 | 朗读`. Spaces mean AND and the vertical bar means OR. Chapters describe feature progression without claiming precise release dates.
 
+<details>
+<summary>View the timeline and Explore screenshots</summary>
+
+![Interactive timeline](docs/images/timeline.png)
 ![Explore page](docs/images/explore.png)
+
+</details>
+
+## Where word details come from
+
+Opening a word queries the local dictionary and MaiMemo without triggering AI inference. Personal MaiMemo definitions appear in their own section.
+
+| Section | Default sources |
+| --- | --- |
+| Context examples | Personal MaiMemo examples, [curated lessons](lessons.json), examples on the card and local Tatoeba pairs, in that order. The app deduplicates the English sentences and shows the first three with an option to expand. |
+| Core meanings | The featured word or current card takes priority. Local lookups apply [curated overrides](backend/extras.json) before using the Chinese meanings in ECDICT. |
+| English definitions | The English definition field in ECDICT. Missing entries remain empty. |
+
+Requesting scenario examples or close reading invokes the AI coach separately. The app labels generated results with their provider and preserves the dictionary entry.
 
 ## AI and privacy
 
