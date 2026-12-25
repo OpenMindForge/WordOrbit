@@ -119,6 +119,18 @@ export const chapters = [
     "界面 · 服务 · 数据",
     "#bda5ff",
   ],
+  [
+    "词典",
+    "从查到释义到学会用词",
+    "打开详情先读词典原文，再看 AI 整理的双语义项和场景例句。比较近义词、学习搭配，借助构词和联想记忆拓展词汇。解读会保存到本机。",
+    ["双语释义", "场景例句", "搭配辨析", "记忆拓展"],
+    "today",
+    "回到首页查词",
+    "book-open",
+    "forge a friendship",
+    "建立友谊 · 比较不同语境下的词义",
+    "#9182ff",
+  ],
 ].map(
   (
     [label, title, desc, tags, path, cta, symbol, example, caption, color],

@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted } from "vue";
 import Evolution from "./Evolution.vue";
+import SmartDictionary from "./SmartDictionary.vue";
 import WordList from "./WordList.vue";
 import "./style.css";
 import "./study.css";
@@ -212,5 +213,8 @@ onMounted(() => mountLearning(s));
     <footer>WordOrbit　·　墨墨背单词 Open API　 /　 ECDICT 英汉词典</footer>
   </main>
   <dialog></dialog>
+  <Teleport v-if="s.dictionary" :to="s.dictionary.host">
+    <SmartDictionary :key="s.dictionary.id" v-bind="s.dictionary.props" />
+  </Teleport>
   <div id="toast" role="status"></div>
 </template>

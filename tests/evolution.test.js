@@ -18,5 +18,6 @@ test("Spaces bind more tightly than OR and the summary matches", () => {
 
 test("An empty query shows all chapters", () => {
   const match = parseFilter(" | ").accept(compileFilter);
-  assert.equal(chapters.filter((c) => match(c.title)).length, 10);
+  assert.equal(chapters.filter((c) => match(c.title)).length, chapters.length);
+  assert.ok(chapters.some((c) => c.label === "词典"));
 });

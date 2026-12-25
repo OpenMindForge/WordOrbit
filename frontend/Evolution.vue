@@ -25,6 +25,7 @@ const labels = [
   "短语与整句翻译",
   "AI 教练",
   "前后端重构",
+  "AI 智能词典",
 ];
 const search = ref(""),
   index = ref(0),

@@ -234,10 +234,11 @@ export function mountLearning(state) {
     render();
   }
   function modal(title, html) {
+    if (title !== "单词详情") state.dictionary = null;
     dialog.classList.toggle("detail", title === "单词详情");
     dialog.innerHTML =
       '<div class="between"><h2>' +
-      esc(title) +
+      esc(title === "单词详情" ? title + " · " + current.word : title) +
       "</h2>" +
       btn("close", "关闭", "x") +
       "</div>" +
@@ -540,6 +541,7 @@ export function mountLearning(state) {
           "book-open",
           senses(w.meaning || (pending ? "查询中…" : "本地词典暂无释义")),
         ) +
+        "<div data-dictionary-slot></div>" +
         block(
           "我的墨墨释义",
           "notebook-pen",
@@ -592,6 +594,11 @@ export function mountLearning(state) {
         action("solo", "练习这个词", "layers", "primary") +
         "</div>",
     );
+    if (state.dictionary) {
+      dialog
+        .querySelector("[data-dictionary-slot]")
+        .replaceWith(state.dictionary.host);
+    }
     dialog.scrollTop = pos;
     if (activeAudio && !activeAudio.button.isConnected) {
       const replacement = [...dialog.querySelectorAll(".listen")].find(
@@ -609,9 +616,20 @@ export function mountLearning(state) {
     expanded = false;
     stopVoice();
     const id = ++detailRequest;
+    const item = { ...w };
+    state.dictionary = {
+      id,
+      host: document.createElement("div"),
+      props: {
+        word: w.word,
+        localOnly: localOnly(),
+        renderExample: (row) =>
+          sentenceRow(row, { word: w.word, forms: item.forms }, false),
+        modelName,
+      },
+    };
     dialog.scrollTop = 0;
     showDetail(w, true);
-    const item = { ...w };
     const get = (path) => api(path + "?word=" + encodeURIComponent(w.word));
     const update = (data) => {
       if (id === detailRequest && dialog.open) {
@@ -739,7 +757,7 @@ export function mountLearning(state) {
       case "translations":
         hideTranslation = !hideTranslation;
         dialog
-          .querySelectorAll(".translation")
+          .querySelectorAll(".contexts .translation")
           .forEach((t) => (t.hidden = hideTranslation));
         b.outerHTML = action(
           "translations",
@@ -870,6 +888,8 @@ export function mountLearning(state) {
   }
   document.addEventListener("click", handle);
   dialog.onclose = () => {
+    if (dialog.open) return;
+    state.dictionary = null;
     stopVoice();
     detailRequest++;
   };
@@ -890,6 +910,10 @@ export function mountLearning(state) {
         modelSettings(),
     );
   dialog.onchange = (e) => {
+    if (e.target.id === "autoDictionary") {
+      localStorage.setItem("orbit.autoDictionary", String(e.target.checked));
+      return;
+    }
     if (e.target.id === "localOnly") {
       localStorage.setItem("orbit.localOnly", String(e.target.checked));
       return;
@@ -1069,7 +1093,10 @@ export function mountLearning(state) {
         if (d.lesson?.note) content += "<p>" + esc(d.lesson.note) + "</p>";
         content += rows.map((e) => sentenceRow(e, d, false)).join("");
         if (d.english?.length && d.meaning)
-          content += "<p>" + esc(d.english.slice(0, 3).join(" · ")) + "</p>";
+          content +=
+            '<div class="lookup-english" lang="en">' +
+            senses(d.english.slice(0, 3).join("\n")) +
+            "</div>";
       }
       panel.innerHTML =
         '<div class="between"><strong>' +

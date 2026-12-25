@@ -8,6 +8,7 @@ from typing import ClassVar
 
 import httpx
 
+from .dictionary import DictionaryCache, term, validate_entry
 from .lexicon import load
 
 PROMPTS = load("backend/prompts.json")
@@ -23,10 +24,14 @@ def valid(s, n=600):
 
 
 class Lesson:
-    def __init__(self, d):
+    def __init__(self, d, lexicon=None):
         self.task = task = d.get("task")
         word, text, words = d.get("word"), d.get("text"), d.get("words")
-        if task == "translate" and valid(text):
+        if task == "dictionary":
+            word = term(word)
+            self.variants = lexicon.variants(word) if lexicon else [word]
+            self.input = json.dumps({"word": word})
+        elif task == "translate" and valid(text):
             self.input = " ".join(text.split())
         elif (
             task == "story"
@@ -51,6 +56,8 @@ class Lesson:
                 raise ValueError()
             return output
         data = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", output))
+        if self.task == "dictionary":
+            return validate_entry(data, self.variants)
         if not re.search("[\u3400-\u9fff]", json.dumps(data, ensure_ascii=False)):
             raise ValueError()
 
@@ -152,11 +159,11 @@ class Xing(Provider):
         token = os.getenv("TELEAI_API_KEY")
         if not token:
             raise ValueError("missing")
-        return (
-            {"Authorization": "Bearer " + token},
-            self.payload(job),
-            12 if job.task == "translate" else 24,
-        )
+        body = self.payload(job)
+        if job.task == "dictionary":
+            body["max_completion_tokens"] = 2300
+        timeout = {"translate": 12, "dictionary": 45}.get(job.task, 24)
+        return {"Authorization": "Bearer " + token}, body, timeout
 
     def decoder(self):
         def extract(d):
@@ -185,6 +192,9 @@ class Ollama(Provider):
         body = self.payload(job, " /no_think")
         if job.task != "translate":
             body["format"] = "json"
+        if job.task == "dictionary":
+            body["options"].update(num_ctx=4096, num_predict=2300)
+            return {}, body, 120
         return {}, body, 60
 
     def decoder(self):
@@ -238,16 +248,22 @@ def retry_xing(run):
 
 
 class Tutor:
-    def __init__(self, client, providers=None):
+    def __init__(self, client, providers=None, dictionary_cache=None, lexicon=None):
+        self.lexicon = lexicon
         if providers is None:
             providers = {"xing": Xing(), "ollama": Ollama()}
         self.engines = {}
+        self.dictionary_cache = dictionary_cache or DictionaryCache()
+        self.dictionary_engines = {}
         for name, engine in providers.items():
             run = engine.create_client(client)
-            self.engines[name] = cached(retry_xing(run) if name == "xing" else run)
+            if name == "xing":
+                run = retry_xing(run)
+            self.engines[name] = cached(run)
+            self.dictionary_engines[name] = run
 
     async def ask(self, d):
-        job = Lesson(d)
+        job = Lesson(d, self.lexicon)
         provider = d.get("provider", "auto")
         if provider not in ("auto", "xing", "ollama"):
             raise ValueError("invalid")
@@ -259,8 +275,19 @@ class Tutor:
         )
         for name in chain:
             try:
-                data = await self.engines[name](job)
+                meta = {}
+                if job.task == "dictionary":
+                    data, hit, saved = await self.dictionary_cache.fetch(
+                        name,
+                        job,
+                        self.dictionary_engines[name],
+                        d.get("refresh") is True,
+                    )
+                    meta = {"cached": hit, "persisted": saved}
+                else:
+                    data = await self.engines[name](job)
                 return {
+                    **meta,
                     "provider": name,
                     "fallback": name == "ollama" and not local_only,
                     "translation" if job.task == "translate" else "result": data,

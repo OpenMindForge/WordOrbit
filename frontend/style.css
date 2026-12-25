@@ -814,6 +814,10 @@ dialog.detail {
   z-index: 2;
 }
 .detail > .between h2 {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   font-size: 14px;
   color: #726997;
   font-weight: 500;
@@ -964,6 +968,7 @@ dialog.detail {
   color: #87839b;
 }
 .lexfoot {
+  z-index: 2;
   position: sticky;
   bottom: 0;
   padding: 12px 30px;
@@ -1120,6 +1125,7 @@ dialog ::selection {
   font-size: 14px;
   gap: 8px;
 }
+#lookup .lookup-english,
 #lookup .sentence {
   margin-top: 12px;
   border-top: 1px solid var(--line);

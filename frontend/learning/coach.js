@@ -15,7 +15,11 @@ export function createCoach(ctx) {
     return (
       '<p><label><input type="checkbox" id="localOnly" style="width:auto" ' +
       (localOnly() ? "checked" : "") +
-      "> AI 仅用本机</label></p><small>默认使用 Xing4.1-Preview。划选的英文短语、句子和主动提交的练习材料会发往天翼，可能产生调用费用。勾选后仅使用本地千问，墨墨同步不受影响。</small>"
+      '> AI 仅用本机</label></p><p><label><input type="checkbox" id="autoDictionary" style="width:auto" ' +
+      (localStorage.getItem("orbit.autoDictionary") !== "false"
+        ? "checked"
+        : "") +
+      "> 打开单词详情时自动加载 AI 词典</label></p><small>默认使用 Xing4.1-Preview。查询的词条、划选的英文短语和句子、主动提交的练习材料会发往天翼，可能产生调用费用。AI 词典保存在本机。勾选「AI 仅用本机」后仅使用本地千问，墨墨同步不受影响。</small>"
     );
   }
   const tool = (task, label) =>

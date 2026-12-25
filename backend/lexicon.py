@@ -7,6 +7,26 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+POS = {"r": "adv.", "s": "adj.", "a": "adj.", "n": "n.", "v": "v."}
+ENGLISH_OVERRIDES = {
+    # The source gloss incorrectly restricts this adverb to negative statements.
+    "hitherto": "adv. up to now or up to a particular time in the past",
+}
+
+
+def english_senses(key, raw):
+    result = []
+    for line in ENGLISH_OVERRIDES.get(key, raw).split("\\n"):
+        line = line.strip()
+        if not line:
+            continue
+        # A bare "a" can also be an article. Only expand unambiguous codes.
+        match = re.match(r"^(a\.|[nrsv]\.?)\s+(.+)$", line)
+        if match:
+            line = POS[match[1][0]] + " " + match[2]
+        result.append(line)
+    return result
+
 
 def load(name):
     return json.loads((ROOT / name).read_text(encoding="utf-8-sig"))
@@ -98,14 +118,27 @@ class Lexicon:
             "meaning": self.extras.get(k, meaning),
         }
 
+    def variants(self, word):
+        k = word.lower()
+
+        def inflections(key):
+            row = self.words.get(key)
+            return forms(key, row[5] if row else "")
+
+        values = inflections(k)
+        head, space, rest = k.partition(" ")
+        if space:
+            values.extend(v + " " + rest for v in inflections(head))
+        return list(dict.fromkeys(values))
+
     def lookup(self, word):
         k = word.lower()
         _, _, en, oxford, tags, exchange = self.words.get(k, ("",) * 6)
-        variants = forms(k, exchange)
+        variants = self.variants(k)
         return dict(
             **self.entry(word),
             forms=variants,
-            english=en.split("\\n") if en else [],
+            english=english_senses(k, en),
             oxford=oxford,
             tags=tags,
             exchange=exchange,

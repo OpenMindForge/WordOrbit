@@ -26,7 +26,7 @@ async def lifespan(app):
     app.state.lex = dictionary()
     async with httpx.AsyncClient(trust_env=False, follow_redirects=False) as client:
         app.state.cloud = MaiMemo(client, app.state.lex)
-        app.state.tutor = Tutor(client)
+        app.state.tutor = Tutor(client, lexicon=app.state.lex)
         yield
 
 
