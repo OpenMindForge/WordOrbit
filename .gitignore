@@ -1,0 +1,41 @@
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.kdbx
+.npmrc
+.netrc
+secrets/
+credentials*.json
+*.local
+
+# Dependencies, build artifacts and caches
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+*.log
+
+# Private local backups, browser fixtures and study exports
+.legacy-local/
+.local/
+*.sqlite*
+*.db
+/exports/
+/backups/
+/*.png
+/*.cjs
+/*.zip
+/api.yaml
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,394 @@
+{
+  "forge": {
+    "phrase": "forge a bond · 建立纽带",
+    "note": "表示建立关系时常与 bond、alliance、partnership 连用。与 signature 搭配时意为伪造签名。",
+    "examples": [
+      {
+        "phrase": "They forged a strong friendship through shared experiences.",
+        "interpretation": "共同经历让他们建立了深厚的友谊。"
+      },
+      {
+        "phrase": "The blacksmith forged a blade from a single piece of steel.",
+        "interpretation": "铁匠用一整块钢锻造了一把刀。"
+      },
+      {
+        "phrase": "Someone tried to forge my signature on the check.",
+        "interpretation": "有人试图在支票上伪造我的签名。"
+      },
+      {
+        "phrase": "The two cities hope to forge closer ties through student exchanges.",
+        "interpretation": "两座城市希望通过学生交流建立更密切的联系。"
+      },
+      {
+        "phrase": "Sparks flew from the forge as the smith worked.",
+        "interpretation": "铁匠干活时，锻炉里火花四溅。"
+      },
+      {
+        "phrase": "Despite the delays, we decided to forge ahead with the project.",
+        "interpretation": "尽管进度耽搁了，我们还是决定继续推进项目。"
+      }
+    ]
+  },
+  "have a fever": {
+    "phrase": "run a fever · 发烧",
+    "note": "描述发烧这个状态用 have a fever，强调开始发烧可以用 develop a fever。",
+    "examples": [
+      {
+        "phrase": "I had a fever yesterday, so I stayed home from school.",
+        "interpretation": "我昨天发烧了，所以没去上学。"
+      },
+      {
+        "phrase": "Do you still have a fever this morning?",
+        "interpretation": "你今天早上还发烧吗？"
+      },
+      {
+        "phrase": "She has a fever and a bad cough.",
+        "interpretation": "她发着烧，咳嗽也很厉害。"
+      },
+      {
+        "phrase": "I thought I had a fever, but my temperature was normal.",
+        "interpretation": "我以为自己发烧了，可体温正常。"
+      },
+      {
+        "phrase": "How long have you had a fever?",
+        "interpretation": "你发烧多久了？"
+      }
+    ]
+  },
+  "have a sore throat": {
+    "phrase": "a sore throat · 喉咙痛",
+    "note": "sore 是形容词，用在身体部位之前，例如 sore eyes、sore muscles。",
+    "examples": [
+      {
+        "phrase": "I often have a sore throat after talking over the noise in a crowded room.",
+        "interpretation": "每次在嘈杂的房间里大声讲话后，我都会喉咙痛。"
+      },
+      {
+        "phrase": "I have a sore throat, so could you lead the meeting today?",
+        "interpretation": "我嗓子疼，今天能请你主持会议吗？"
+      },
+      {
+        "phrase": "Do you have a sore throat or just a dry cough?",
+        "interpretation": "你喉咙痛，还是只是干咳？"
+      },
+      {
+        "phrase": "She had a sore throat after cheering at the game.",
+        "interpretation": "她在比赛时大声加油，赛后嗓子就疼了。"
+      },
+      {
+        "phrase": "He has a sore throat and can barely speak.",
+        "interpretation": "他嗓子疼，几乎说不出话。"
+      }
+    ]
+  },
+  "first aid": {
+    "phrase": "give first aid · 实施急救",
+    "note": "first aid 是不可数名词。放在 kit 前作定语时常写成 first-aid kit。",
+    "examples": [
+      {
+        "phrase": "All the coaches learned how to give first aid.",
+        "interpretation": "所有教练都学过如何实施急救。"
+      },
+      {
+        "phrase": "Is anyone here trained in first aid?",
+        "interpretation": "这里有人受过急救培训吗？"
+      },
+      {
+        "phrase": "We keep a first aid kit in the car.",
+        "interpretation": "我们车里常备一个急救箱。"
+      },
+      {
+        "phrase": "A passerby gave the cyclist first aid until help arrived.",
+        "interpretation": "一名路人给骑车人做了急救，直到救援人员赶到。"
+      },
+      {
+        "phrase": "The course covers basic first aid for common sports injuries.",
+        "interpretation": "这门课介绍常见运动损伤的基础急救方法。"
+      }
+    ]
+  },
+  "death toll": {
+    "phrase": "a rising death toll · 不断上升的死亡人数",
+    "note": "报道具体数字时常用 the death toll rose to，注意 to 后接总数，by 后接增加量。",
+    "examples": [
+      {
+        "phrase": "By Monday, the death toll from the flood had risen to twelve.",
+        "interpretation": "到周一，洪灾死亡人数上升至十二人。"
+      },
+      {
+        "phrase": "The exact death toll is still unknown.",
+        "interpretation": "确切的死亡人数仍不清楚。"
+      },
+      {
+        "phrase": "Officials revised the death toll after checking hospital records.",
+        "interpretation": "官员核查医院记录后修正了死亡人数。"
+      },
+      {
+        "phrase": "The death toll rose by three overnight.",
+        "interpretation": "一夜之间死亡人数增加了三人。"
+      },
+      {
+        "phrase": "The report compares the annual death toll from road accidents in five cities.",
+        "interpretation": "报告对比了五座城市每年因交通事故死亡的人数。"
+      }
+    ]
+  },
+  "saving account": {
+    "phrase": "open a savings account · 开立储蓄账户",
+    "note": "银行英语中通常写作 savings account。savings 表示积蓄，末尾保留 s。",
+    "examples": [
+      {
+        "phrase": "She opened a savings account to put money aside for a trip.",
+        "interpretation": "她开了一个储蓄账户，为旅行攒钱。"
+      },
+      {
+        "phrase": "Does this savings account pay interest every month?",
+        "interpretation": "这个储蓄账户每个月都付利息吗？"
+      },
+      {
+        "phrase": "I transfer part of each paycheck into my savings account.",
+        "interpretation": "我每次领工资都会转一部分到储蓄账户。"
+      },
+      {
+        "phrase": "We keep our emergency fund in a separate savings account.",
+        "interpretation": "我们把应急金存在一个单独的储蓄账户里。"
+      },
+      {
+        "phrase": "What is the difference between a checking account and a savings account?",
+        "interpretation": "支票账户和储蓄账户有什么区别？"
+      }
+    ]
+  },
+  "at the top of": {
+    "phrase": "at the top of the list · 位居榜首",
+    "note": "表示位于某物顶部。on top of 更强调在表面上方或叠放在上面。",
+    "examples": [
+      {
+        "phrase": "Write your name at the top of the page.",
+        "interpretation": "在页面顶端写下你的名字。"
+      },
+      {
+        "phrase": "A tiny light flashed at the top of the tower.",
+        "interpretation": "塔顶有一盏小灯在闪烁。"
+      },
+      {
+        "phrase": "Her name was at the top of the waiting list.",
+        "interpretation": "她的名字排在候补名单的第一位。"
+      },
+      {
+        "phrase": "The kids sang at the top of their lungs.",
+        "interpretation": "孩子们放开嗓子唱歌。"
+      },
+      {
+        "phrase": "Click the icon at the top of the screen.",
+        "interpretation": "点击屏幕顶部的图标。"
+      }
+    ]
+  },
+  "financial budget": {
+    "phrase": "draw up a budget · 编制预算",
+    "note": "budget 本身常指财务预算。表达在预算之内，可以用 within budget。",
+    "examples": [
+      {
+        "phrase": "The team reviews its financial budget every quarter.",
+        "interpretation": "团队每季度审查一次财务预算。"
+      },
+      {
+        "phrase": "Our financial budget includes a small fund for repairs.",
+        "interpretation": "我们的财务预算里有一小笔维修经费。"
+      },
+      {
+        "phrase": "Who approves the annual financial budget?",
+        "interpretation": "年度财务预算由谁审批？"
+      },
+      {
+        "phrase": "The board asked us to revise the financial budget for next year.",
+        "interpretation": "董事会要求我们修改明年的财务预算。"
+      },
+      {
+        "phrase": "We compared actual spending with the original financial budget.",
+        "interpretation": "我们把实际支出和最初的财务预算作了对比。"
+      }
+    ]
+  },
+  "a slice of": {
+    "phrase": "a slice of bread · 一片面包",
+    "note": "slice 可以指切下的薄片，也可比喻某事物的一部分，例如 a slice of life。",
+    "examples": [
+      {
+        "phrase": "He cut me a slice of lemon cake.",
+        "interpretation": "他给我切了一块柠檬蛋糕。"
+      },
+      {
+        "phrase": "Would you like a slice of pizza?",
+        "interpretation": "你想吃一块披萨吗？"
+      },
+      {
+        "phrase": "She added a slice of lemon to her tea.",
+        "interpretation": "她往茶里加了一片柠檬。"
+      },
+      {
+        "phrase": "The film captures a slice of life in a fishing village.",
+        "interpretation": "这部电影记录了渔村生活的一个片段。"
+      },
+      {
+        "phrase": "Small businesses want a slice of the growing market.",
+        "interpretation": "小企业也想在这个不断扩大的市场中分一杯羹。"
+      }
+    ]
+  },
+  "alternative work": {
+    "phrase": "offer alternative work · 提供其他工作",
+    "note": "work 在这里是不可数名词。若强调一份具体的工作，可用 an alternative job。",
+    "examples": [
+      {
+        "phrase": "The company offered her alternative work while the shop was being renovated.",
+        "interpretation": "商店装修期间，公司给她安排了其他工作。"
+      },
+      {
+        "phrase": "The company offered him alternative work at a nearby branch.",
+        "interpretation": "公司在附近的分店给他安排了其他工作。"
+      },
+      {
+        "phrase": "Is there any alternative work available during the winter?",
+        "interpretation": "冬天有什么别的工作可以做吗？"
+      },
+      {
+        "phrase": "She looked for alternative work after the factory closed.",
+        "interpretation": "工厂关闭后，她开始另找工作。"
+      },
+      {
+        "phrase": "We discussed alternative work arrangements with our manager.",
+        "interpretation": "我们和经理讨论了其他可行的工作安排。"
+      }
+    ]
+  },
+  "apple": {
+    "phrase": "an apple tree · 一棵苹果树",
+    "note": "泛指一个苹果用 an apple。短语 the apple of someone’s eye 意为某人的掌上明珠。",
+    "examples": [
+      {
+        "phrase": "She cut the apple into thin slices.",
+        "interpretation": "她把苹果切成薄片。"
+      }
+    ]
+  },
+  "learn": {
+    "phrase": "learn to do · 学会做某事",
+    "note": "learn about 强调了解某个主题，learn from 强调从经历或他人身上吸取经验。",
+    "examples": [
+      {
+        "phrase": "What can we learn from this mistake?",
+        "interpretation": "我们从这次错误中学到了什么？"
+      }
+    ]
+  },
+  "hello": {
+    "phrase": "say hello to · 向某人问好",
+    "note": "打招呼时可直接说 Hello，也可用来接听电话。",
+    "examples": [
+      {
+        "phrase": "Please say hello to your sister for me.",
+        "interpretation": "请代我向你姐姐问好。"
+      }
+    ]
+  },
+  "serendipity": {
+    "phrase": "by sheer serendipity · 纯属巧合",
+    "note": "往往指在寻找其他东西时意外发现有价值的事物。",
+    "examples": [
+      {
+        "phrase": "They found the café by sheer serendipity.",
+        "interpretation": "他们偶然发现了这家咖啡馆。"
+      },
+      {
+        "phrase": "Thanks to serendipity, I found the letter inside an old book.",
+        "interpretation": "一次偶然的机会，我在一本旧书里找到了那封信。"
+      }
+    ]
+  },
+  "resilience": {
+    "phrase": "build resilience · 增强适应力",
+    "note": "强调经历挫折后恢复的能力，可用于人、社区和生态系统。",
+    "examples": [
+      {
+        "phrase": "The team showed resilience after losing the first two games.",
+        "interpretation": "连输两场后，球队表现出了韧性。"
+      },
+      {
+        "phrase": "How do we build resilience in young learners?",
+        "interpretation": "我们怎样培养年轻学习者的抗挫能力？"
+      }
+    ]
+  },
+  "luminous": {
+    "phrase": "a luminous glow · 柔和的光辉",
+    "note": "既可表示物体发光，也可以形容气色明亮。",
+    "examples": [
+      {
+        "phrase": "The hands of my watch are luminous.",
+        "interpretation": "我的手表指针会发光。"
+      },
+      {
+        "phrase": "A luminous trail stretched across the night sky.",
+        "interpretation": "一道亮光划过夜空。"
+      }
+    ]
+  },
+  "wanderlust": {
+    "phrase": "a sense of wanderlust · 远行的渴望",
+    "note": "常作不可数名词，用来表达探索远方的强烈愿望。",
+    "examples": [
+      {
+        "phrase": "A summer abroad filled her with wanderlust.",
+        "interpretation": "在国外度过的一个夏天让她爱上了远行。"
+      },
+      {
+        "phrase": "His wanderlust took him across three continents.",
+        "interpretation": "对旅行的渴望驱使他走遍了三大洲。"
+      }
+    ]
+  },
+  "tranquil": {
+    "phrase": "a tranquil setting · 宁静的环境",
+    "note": "多用于形容宁静宜人的环境，也可以形容平和的心境。",
+    "examples": [
+      {
+        "phrase": "We found a tranquil spot beside the river.",
+        "interpretation": "我们在河边找到一处清静的地方。"
+      },
+      {
+        "phrase": "Even on weekends, the garden feels tranquil.",
+        "interpretation": "即使在周末，这座花园也很宁静。"
+      }
+    ]
+  },
+  "epiphany": {
+    "phrase": "have an epiphany · 突然顿悟",
+    "note": "常指突然意识到某个重要道理的时刻。",
+    "examples": [
+      {
+        "phrase": "She had an epiphany while explaining the problem to a friend.",
+        "interpretation": "她给朋友解释问题时突然想通了。"
+      },
+      {
+        "phrase": "That small discovery led to an epiphany about my own habits.",
+        "interpretation": "那个小发现让我突然看清了自己的习惯。"
+      }
+    ]
+  },
+  "flourish": {
+    "phrase": "flourish in · 在某种环境中茁壮成长",
+    "note": "作动词时强调发展得好，可以形容植物、事业或文化。",
+    "examples": [
+      {
+        "phrase": "These plants flourish in damp soil.",
+        "interpretation": "这些植物在潮湿的土壤里长得很好。"
+      },
+      {
+        "phrase": "Small businesses began to flourish along the new railway.",
+        "interpretation": "新铁路沿线的小企业开始蓬勃发展。"
+      }
+    ]
+  }
+}

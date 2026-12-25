@@ -1,0 +1,441 @@
+#explore,
+#insights {
+  scroll-margin-top: 140px;
+}
+nav a[href="#explore"].active {
+  color: #6746e4;
+  font-weight: 650;
+}
+.discover {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 18px;
+  border: 1px solid #ffffff60;
+  border-radius: 14px;
+  margin-left: 13px;
+  color: white;
+  background: #ffffff1c;
+}
+.discover:hover {
+  background: #ffffff33;
+  color: white;
+}
+.moon,
+.storyArt {
+  background: #272380 url(/moon.svg) center/cover;
+  color: white;
+  border-radius: 24px;
+}
+.moon {
+  margin: 28px 0 23px;
+  min-height: 290px;
+  display: flex;
+  align-items: center;
+  padding: 32px 46px;
+}
+.moonText > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e3e2ff;
+  font-size: 14px;
+}
+.moonText h1 {
+  margin: 10px 0 5px;
+  font-size: 38px;
+}
+.moonText p {
+  color: #f2f0ff;
+  line-height: 1.7;
+  margin: 0 0 22px;
+}
+.moon .primary {
+  background: white;
+  color: #503bc7;
+}
+.again {
+  color: white;
+  margin-left: 20px;
+}
+.again:hover {
+  color: #ffdda3;
+}
+.labGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+.labGrid > div {
+  display: grid;
+  gap: 20px;
+}
+.labGrid p {
+  color: #646582;
+  line-height: 1.8;
+}
+.labButtons,
+.demoTiles,
+#pieces,
+#assembled {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.labButtons {
+  margin: 18px 0 0;
+  gap: 15px;
+}
+.demoTiles {
+  margin: 24px 0;
+  gap: 10px;
+}
+.demoTiles span,
+#pieces button,
+#assembled button {
+  background: #f2f1ff;
+  border: 1px solid #e4deff;
+  color: #5840c4;
+  padding: 7px 14px;
+  border-radius: 11px;
+  font-weight: 600;
+  font-size: 16px;
+  box-shadow: 0 3px #e1dbff;
+}
+.demoTiles span:nth-child(2) {
+  transform: rotate(-5deg) translateY(-6px);
+  background: #fff0de;
+  border-color: #ffe7cf;
+  color: #b25118;
+  box-shadow: 0 3px #ffdbbc;
+}
+.demoTiles span:last-child {
+  transform: rotate(4deg);
+}
+.constellation {
+  display: flex;
+  justify-content: space-around;
+  background: linear-gradient(115deg, #eeeaff, #eef7ff);
+  padding: 22px 5px;
+  border-radius: 18px;
+  margin: 18px 0 10px;
+  position: relative;
+}
+.constellation:before {
+  content: "";
+  position: absolute;
+  border-top: 2px dashed #c0b6ef;
+  left: 13%;
+  right: 13%;
+  top: 42px;
+}
+.constellation button {
+  z-index: 1;
+  flex-direction: column;
+  color: #6141ca;
+  font-size: 13px;
+}
+.constellation button:disabled {
+  color: #747399;
+  opacity: 1;
+}
+.constellation svg {
+  width: 40px;
+  height: 40px;
+  background: white;
+  box-shadow: 0 3px 12px #4428a11a;
+  border-radius: 50%;
+  padding: 10px;
+}
+.pin {
+  font-size: 12px;
+  margin-top: 7px;
+  margin-right: 10px;
+}
+.pin[aria-pressed="true"] {
+  color: #157a67;
+}
+.pin svg {
+  width: 14px;
+}
+.starter {
+  border-radius: 15px;
+  background: #f7f6ff;
+  padding: 18px;
+  margin-top: 21px;
+}
+.shelf {
+  max-height: 530px;
+  overflow: auto;
+  padding-right: 4px;
+}
+.shelf .sentence,
+.starter .sentence {
+  margin-top: 11px;
+  padding-top: 13px;
+  border-top: 1px solid #eae7f7;
+}
+.storyArt {
+  padding: 22px 17px;
+  margin: 18px 0;
+  background-position: 70% center;
+  border-radius: 14px;
+}
+.storyArt span {
+  font-size: 12px;
+}
+.storyArt h3 {
+  font-size: 21px;
+  margin: 4px 0;
+}
+.storyText {
+  margin-bottom: 15px;
+}
+.storyText .sentence {
+  font-size: 18px;
+  line-height: 1.65;
+}
+.storyText > .textbtn {
+  margin: 8px 0;
+}
+.branch {
+  display: flex;
+  width: 100%;
+  justify-content: start;
+  background: #f4f2ff;
+  color: #4938ad;
+  gap: 12px;
+  border-radius: 13px;
+  padding: 13px;
+  font-weight: 600;
+  margin-top: 10px;
+  text-align: left;
+}
+.branch:hover,
+#pieces button:hover {
+  background: #e9e5ff;
+}
+#plotHint,
+#puzzleNote {
+  color: #835322;
+  font-size: 14px;
+}
+#puzzleNote .sentence {
+  color: var(--ink);
+}
+.puzzleAudio {
+  margin: 19px 0;
+}
+#assembled {
+  min-height: 72px;
+  background: #f7f7fc;
+  border: 1px dashed #b9b0f1;
+  border-radius: 13px;
+  padding: 14px 10px;
+  align-items: center;
+  color: #13846c;
+}
+#assembled button {
+  background: white;
+}
+#pieces {
+  margin: 18px 0;
+  gap: 10px;
+}
+#pieces button:disabled {
+  color: transparent;
+  background: #e9e8f6;
+  box-shadow: none;
+}
+@media (min-width: 841px) and (max-width: 1190px) {
+  nav {
+    gap: 14px;
+    margin-left: 3px;
+    font-size: 14px;
+  }
+  .bar {
+    gap: 10px;
+  }
+  #search {
+    max-width: 160px;
+  }
+}
+@media (min-width: 841px) and (max-width: 1000px) {
+  .brand {
+    font-size: 20px;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  #search {
+    max-width: 132px;
+    padding: 0 9px;
+  }
+  kbd {
+    display: none;
+  }
+  nav {
+    font-size: 13px;
+    gap: 10px;
+  }
+}
+@media (max-width: 840px) {
+  .labGrid {
+    grid-template-columns: 1fr;
+  }
+  .moon {
+    background-position: 57% 50%;
+    padding: 25px;
+    min-height: 248px;
+  }
+  .moonText h1 {
+    font-size: 30px;
+  }
+  .discover {
+    display: none;
+  }
+  .labGrid,
+  .labGrid > div {
+    gap: 15px;
+  }
+}
+@media (max-width: 600px) {
+  .moon {
+    margin: 17px 0;
+    padding: 18px;
+    background-image:
+      linear-gradient(90deg, #222270 0%, #222270ae 38%, transparent 78%),
+      url(/moon.svg);
+    background-position:
+      center,
+      66% center;
+    min-height: 218px;
+    border-radius: 17px;
+  }
+  .moonText h1 {
+    font-size: 26px;
+  }
+  .moonText > span,
+  .moonText p {
+    font-size: 12px;
+  }
+  .moonText p {
+    margin-bottom: 14px;
+  }
+  .moon .primary,
+  .labButtons .primary {
+    padding: 10px 13px;
+    font-size: 14px;
+  }
+  .storyArt {
+    background-position: 62% center;
+  }
+  .constellation button {
+    font-size: 11px;
+  }
+  nav {
+    font-size: 13px;
+  }
+  .labButtons {
+    gap: 9px;
+  }
+}
+@media (max-width: 360px) {
+  nav {
+    font-size: 12px;
+  }
+  .moon {
+    background-position:
+      center,
+      60% center;
+  }
+}
+.sentence .translation[hidden] + .pin,
+.storyText .pin {
+  display: flex;
+  width: max-content;
+}
+.aiTool {
+  margin: 16px 0;
+}
+.aiTool > small {
+  display: block;
+  font-size: 11px;
+  margin-top: 7px;
+}
+.aiPaper {
+  padding: 15px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f2edff, #f1f8ff);
+  margin: 12px 0;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.aiPaper h4,
+.aiLine {
+  margin: 12px 0 4px;
+}
+.aiLine b {
+  display: block;
+  color: #5d42cb;
+}
+.aiLine .listen {
+  margin-left: 8px;
+  background: white;
+}
+.aiPaper .sentence {
+  font-size: 15px;
+}
+.aiPaper .sentence [data-do="ai:explain"] {
+  display: none;
+}
+.aiPaper .sentence + .sentence {
+  border-top: 1px solid #dedaef;
+  padding-top: 12px;
+}
+.pin[data-do="ai:explain"] {
+  color: #7040bc;
+}
+nav a.evolve {
+  color: #6654d5;
+}
+@media (min-width: 841px) and (max-width: 1190px) {
+  nav {
+    gap: 10px;
+    font-size: 13px;
+  }
+  #search {
+    max-width: 122px;
+  }
+  .bar {
+    gap: 8px;
+  }
+}
+@media (min-width: 841px) and (max-width: 960px) {
+  .brand {
+    font-size: 17px;
+    gap: 2px;
+  }
+  #search {
+    max-width: 101px;
+  }
+  nav {
+    gap: 8px;
+  }
+  .bar {
+    gap: 6px;
+  }
+}
+@media (max-width: 400px) {
+  nav {
+    gap: 4px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 350px) {
+  nav {
+    font-size: 11px;
+  }
+}
